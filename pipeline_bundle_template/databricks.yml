@@ -11,7 +11,7 @@ variables:
     description: The target UC catalog
   framework_source_path:
     description: The full workspace path to the framwework src folder
-    default: /Workspace/Users/<username>/.bundle/dlt_framework/<target>/current/files/src
+    default: /Workspace/Users/roozbeh.shahbazirad@z.co.nz/lakeflow-framework/src
   schema:
     description: The target UC schema
   workspace_host:
@@ -28,3 +28,7 @@ targets:
   dev:
     mode: development
     default: true
+    variables:
+      catalog: main
+      schema: default
+      workspace_host: https://adb-7405612843992131.11.azuredatabricks.net/

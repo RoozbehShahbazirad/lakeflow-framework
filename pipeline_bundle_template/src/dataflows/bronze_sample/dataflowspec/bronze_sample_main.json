@@ -1,0 +1,32 @@
+{
+    "data_flow_id": "bronze_sample",
+    "data_flow_group": "bronze_sample",
+    "data_flow_type": "nodespec",
+    "nodes": [
+        {
+            "name": "v_region",
+            "node_type": "source",
+            "source_type": "delta",
+            "config": {
+                "mode": "stream",
+                "database": "samples.tpch",
+                "table": "region",
+                "cdf_enabled": false
+            }
+        },
+        {
+            "name": "target_bronze_region",
+            "node_type": "target",
+            "config": {
+                "database": "main.default",
+                "table": "bronze_region",
+                "table_properties": {
+                    "delta.enableChangeDataFeed": "true"
+                },
+                "sources": [
+                    "v_region"
+                ]
+            }
+        }
+    ]
+}
