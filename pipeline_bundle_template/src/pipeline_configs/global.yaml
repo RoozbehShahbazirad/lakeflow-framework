@@ -1,0 +1,3 @@
+# Pipeline bundle global config
+pipeline_bundle_spec_format:
+  format: yaml

@@ -1,0 +1,27 @@
+data_flow_id: employee_bronze
+data_flow_group: bronze_sample
+data_flow_type: nodespec
+nodes:
+  - name: v_employee_files
+    node_type: source
+    source_type: cloud_files
+    config:
+      mode: stream
+      path: /Volumes/main/landing/employee/
+      reader_options:
+        cloudFiles.format: json
+        cloudFiles.inferColumnTypes: "true"
+        cloudFiles.schemaEvolutionMode: addNewColumns
+        multiLine: "true"
+
+  - name: target_bronze_employee
+    node_type: target
+    target_type: delta
+    config:
+      database: main.default
+      table: bronze_employee
+      table_type: st
+      table_properties:
+        delta.enableChangeDataFeed: "true"
+      sources:
+        - v_employee_files
