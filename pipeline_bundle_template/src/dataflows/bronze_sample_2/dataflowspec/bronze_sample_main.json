@@ -1,0 +1,36 @@
+{
+    "data_flow_id": "tpch_bronze_customer",
+    "data_flow_group": "bronze_sample",
+    "data_flow_type": "nodespec",
+    "nodes": [
+        {
+            "name": "v_customer",
+            "node_type": "source",
+            "source_type": "delta",
+            "config": {
+                "mode": "stream",
+                "database": "samples.tpch",
+                "table": "customer",
+                "cdf_enabled": false
+            }
+        },
+        {
+            "name": "target_bronze_customer",
+            "node_type": "target",
+            "config": {
+                "database": "main.default",
+                "table": "bronze_customer",
+                "table_properties": {
+                    "delta.enableChangeDataFeed": "true"
+                },
+                "sources": [
+                    "v_customer"
+                ],
+                "data_quality": {
+                    "enabled": true,
+                    "expectations_path": "bronze_customer_dqe.json"
+                }
+            }
+        }
+    ]
+}
