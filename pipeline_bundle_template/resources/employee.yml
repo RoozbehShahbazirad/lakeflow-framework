@@ -17,4 +17,4 @@ resources:
         workspace.host: ${var.workspace_host}
         pipeline.layer: ${var.layer}
         logicalEnv: ${var.logical_env}
-        pipeline.dataFlowIdFilter: employee_bronze
+        pipeline.dataFlowIdFilter: employee_bronze,employee_silver

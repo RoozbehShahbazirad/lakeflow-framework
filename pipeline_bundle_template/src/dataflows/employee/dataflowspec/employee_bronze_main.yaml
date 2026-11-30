@@ -7,7 +7,7 @@ nodes:
     source_type: cloud_files
     config:
       mode: stream
-      path: /Volumes/main/landing/employee/
+      path: /Volumes/ampol_lakeflow/landing/employee/
       reader_options:
         cloudFiles.format: json
         cloudFiles.inferColumnTypes: "true"
@@ -18,7 +18,7 @@ nodes:
     node_type: target
     target_type: delta
     config:
-      database: main.default
+      database: ampol_lakeflow.bronze
       table: bronze_employee
       table_type: st
       table_properties:

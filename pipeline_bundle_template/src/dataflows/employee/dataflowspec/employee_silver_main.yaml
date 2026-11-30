@@ -1,0 +1,45 @@
+data_flow_id: employee_silver
+data_flow_group: silver_sample
+data_flow_type: nodespec
+nodes:
+  - name: v_bronze_employee
+    node_type: source
+    source_type: delta
+    config:
+      mode: stream
+      database: ampol_lakeflow.bronze
+      table: bronze_employee
+      cdf_enabled: false
+      select_exp:
+        - date_of_birth
+        - employee_id
+        - employment_type
+        - first_name
+        - gender
+        - hire_date
+        - is_active
+        - job_title
+        - last_name
+        - manager_id
+        - salary
+        - meta_load_details.record_insert_timestamp AS load_timestamp
+
+  - name: target_silver_employee
+    node_type: target
+    target_type: delta
+    config:
+      database: ampol_lakeflow.silver
+      table: employee
+      table_type: st
+      table_properties:
+        delta.enableChangeDataFeed: "true"
+      cdc_settings:
+        keys:
+          - employee_id
+        sequence_by: load_timestamp
+        scd_type: "2"
+        ignore_null_updates: false
+        except_column_list:
+          - load_timestamp
+      sources:
+        - v_bronze_employee

@@ -8,20 +8,20 @@ include:
 
 variables:
   catalog:
-    description: The target UC catalog
-  framework_source_path:
-    description: The full workspace path to the framwework src folder
-    default: /Workspace/Users/roozbeh.shahbazirad@z.co.nz/lakeflow-framework/src
+    description: Target catalog for the pipeline.
   schema:
-    description: The target UC schema
+    description: Target schema for the pipeline.
   workspace_host:
-    description: workspace url used for API calls from Framework (usually same as deployment URL) e.g. https://e2-demo-field-eng.cloud.databricks.com/
-  layer:
-    description: The target layer
-    default: bronze
+    description: Databricks workspace host URL.
   logical_env:
-    description: The logical environment
+    description: Logical environment suffix appended to pipeline names.
     default: ""
+  layer:
+    description: Medallion layer the pipeline belongs to.
+    default: bronze
+  framework_source_path:
+    description: Workspace path to the Lakeflow framework source.
+    default: /Workspace/Users/roozbeh.shahbazirad@z.co.nz/lakeflow-framework/src
 
 targets:
   # The 'dev' target, for development purposes. This target is the default.
@@ -29,6 +29,6 @@ targets:
     mode: development
     default: true
     variables:
-      catalog: main
-      schema: default
-      workspace_host: https://adb-7405612843992131.11.azuredatabricks.net/
+      catalog: ampol_lakeflow
+      schema: bronze
+      workspace_host: https://7405613555193880.0.azuredatabricks.net/
